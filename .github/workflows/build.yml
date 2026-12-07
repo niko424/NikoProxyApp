@@ -6,9 +6,12 @@ jobs:
     steps:
     - uses: actions/checkout@v4
     - uses: actions/setup-java@v4
-      with: { java-version: '17', distribution: 'temurin' }
-    - run: chmod +x gradlew || true
-    - run: gradle assembleDebug --stacktrace || ./gradlew assembleDebug --stacktrace
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+    - uses: android-actions/setup-android@v3
+    - uses: gradle/actions/setup-gradle@v3
+    - run: gradle assembleDebug --stacktrace
     - uses: actions/upload-artifact@v4
       with:
         name: NIKO-APK
